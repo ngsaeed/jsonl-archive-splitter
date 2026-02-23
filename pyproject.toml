@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsonl-archive-splitter"
+version = "0.1.0"
+description = "CLI tool to split JSONL archive files by Jalali boundary date."
+readme = "README.md"
+authors = [
+    { name="Saeed" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = [
+    "jdatetime"
+]
+
+[project.scripts]
+jsonl-archive-splitter = "jsonl_archive_splitter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
