@@ -4,8 +4,6 @@ A production-ready Python CLI tool for splitting large JSONL archive
 files based on a Jalali (Persian) boundary date and configurable maximum
 file size.
 
-Designed for memory efficiency, clean architecture, and extensibility.
-
 ------------------------------------------------------------------------
 
 ## ✨ Features
@@ -20,37 +18,19 @@ Designed for memory efficiency, clean architecture, and extensibility.
 
 ------------------------------------------------------------------------
 
-## 📁 Project Structure
-
-    jsonl-archive-splitter/
-    │
-    ├── src/
-    │   └── jsonl_archive_splitter/
-    │       ├── __init__.py
-    │       ├── __main__.py
-    │       ├── cli.py
-    │       ├── splitter.py
-    │       └── utils.py
-    │
-    ├── requirements.txt
-    ├── README.md
-    └── .gitignore
-
-------------------------------------------------------------------------
-
 ## 📦 Installation
 
-Clone the repository:
+using source code (GitHub repository):
 
 ``` bash
-git clone https://github.com/yourusername/jsonl-archive-splitter.git
+git clone https://github.com/ngsaeed/jsonl-archive-splitter.git
 cd jsonl-archive-splitter
 ```
 
-Install dependencies:
+using pip:
 
 ``` bash
-pip install -r requirements.txt
+pip install jsonl-archive-splitter
 ```
 
 `requirements.txt`:
@@ -64,7 +44,12 @@ pip install -r requirements.txt
 Run from the project root directory:
 
 ``` bash
-python -m src.jsonl_archive_splitter   --src-dir input   --before-dir out_before   --after-dir out_after   --boundary-date 1404-07-30   --start 1   --end 10   --max-size 400
+jsonl-archive-splitter
+```
+
+Or use arguments to best fit your requirements:
+``` bash
+jsonl-archive-splitter --src-dir D:\\jsonl-archive-splitter\\src --before-dir D:\\jsonl-archive-splitter\\output\\part1 --after-dir D:\\jsonl-archive-splitter\\output\\part2 --boundary-date 1404-07-30 --start 1 --end 10 --max-size 400
 ```
 
 ------------------------------------------------------------------------
@@ -73,13 +58,16 @@ python -m src.jsonl_archive_splitter   --src-dir input   --before-dir out_before
 
   Argument            Description
   ------------------- ---------------------------------------------------
-  `--src-dir`         Directory containing input JSONL files
-  `--before-dir`      Output directory for messages up to boundary date
-  `--after-dir`       Output directory for messages after boundary date
-  `--boundary-date`   Jalali date in format YYYY-MM-DD
-  `--start`           Start file index
-  `--end`             End file index
-  `--max-size`        Max size per output file in MB (default: 400)
+  `--src-dir`         Directory containing input JSONL files  
+  `--before-dir`      Output directory for messages up to boundary date  
+  `--after-dir`       Output directory for messages after boundary date  
+  `--boundary-date`   Jalali date in format YYYY-MM-DD  
+  `--start`           Start file index  
+  `--end`             End file index  
+  `--max-size`        Max size per output file in MB (default: 400)  
+  `--src-prefix`      Source files prefix (default: archive_messages_)  
+  `--out-prefix`      Output files prefix (default: archive_messages_)  
+  `--src-postfix`     Output files format or postfix (default: .jsonl)
 
 ------------------------------------------------------------------------
 
@@ -93,24 +81,11 @@ python -m src.jsonl_archive_splitter   --src-dir input   --before-dir out_before
 
 ------------------------------------------------------------------------
 
-## ⚙️ Technical Design
-
--   No global state
--   Clear separation of concerns
--   Logging instead of print statements
--   Package-ready structure
--   Easily extensible (e.g., Gregorian support, dry-run mode, progress
-    bar)
-
-------------------------------------------------------------------------
-
 ## 🔮 Possible Future Improvements
 
 -   Add unit tests
 -   Add tqdm progress bar
 -   Add dry-run mode
--   Add PyPI packaging (pyproject.toml)
--   Add GitHub Actions CI
 
 ------------------------------------------------------------------------
 
@@ -122,6 +97,6 @@ MIT License
 
 ## 👤 Author
 
-Saeed -- Software Engineer\
-Focused on clean architecture, scalable systems, and production-quality
-tooling.
+Saeed Naghibi -- Front-End Software Engineer \ Algorithm Specialist  
+GitHub: https://github.com/ngsaeed  
+LinkedIn: https://www.linkedin.com/in/ngsaeed/  

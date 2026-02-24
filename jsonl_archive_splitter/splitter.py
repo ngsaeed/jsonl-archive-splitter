@@ -47,22 +47,14 @@ class FileWriter:
         if self.current_file:
             self.current_file.close()
 
-def process_files(
-    src_dir: str = f"D:\\jsonl-archive-splitter\\src",
-    src_prefix: str = "archive_messages_",
-    src_postfix: str = ".jsonl",
-    start_index: int = 0,
-    end_index: int = 10,
-    boundary_j_date = jdatetime.date(1404, 7, 30),
-    before_dir: str = f"D:\\jsonl-archive-splitter\\output\\part1",
-    after_dir: str = f"D:\\jsonl-archive-splitter\\output\\part2",
-    out_prefix: str = "archive_messages_",
-    max_file_size_mb = 400,
-):
-    os.makedirs(before_dir, exist_ok=True)
-    os.makedirs(after_dir, exist_ok=True)
+def process_files(args):
+    os.makedirs(args.before_dir, exist_ok=True)
+    os.makedirs(args.after_dir, exist_ok=True)
 
-    boundary_date_gregorian = boundary_j_date.togregorian()
+    year, month, day = map(int, args.boundary_date.split("-"))
+
+    jalali_date = jdatetime.date(year, month, day)
+    boundary_date_gregorian = jalali_date.togregorian()
 
     # # محاسبه timestamp برای پایان روز 30 مهر (ساعت 23:59:59)
     boundary_datetime = datetime(boundary_date_gregorian.year,
@@ -71,16 +63,16 @@ def process_files(
                                  23, 59, 59)
     boundary_timestamp = int(boundary_datetime.timestamp())
 
-    max_file_size = max_file_size_mb * 1024 * 1024
+    max_file_size = args.max_size * 1024 * 1024
     before_writer = FileWriter(
-        before_dir,
-        out_prefix,
+        args.before_dir,
+        args.out_prefix,
         max_file_size
     )
 
     after_writer = FileWriter(
-        after_dir,
-        out_prefix,
+        args.after_dir,
+        args.out_prefix,
         max_file_size
     )
 
@@ -88,10 +80,10 @@ def process_files(
     before_count = 0
     after_count = 0
 
-    for index in range(start_index, end_index + 1):
+    for index in range(args.start, args.end + 1):
         file_path = os.path.join(
-            src_dir,
-            f"{src_prefix}{index}{src_postfix}"
+            args.src_dir,
+            f"{args.src_prefix}{index}{args.src_postfix}"
         )
 
         if not os.path.exists(file_path):
