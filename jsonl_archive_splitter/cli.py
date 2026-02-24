@@ -22,11 +22,11 @@ def parse_arguments():
                         default="1404-07-30")
     parser.add_argument("--start",
                         type=int,
-                        help="Start file index (default: 0)",
-                        default=0)
+                        help="Start file index (default: 1)",
+                        default=1)
     parser.add_argument("--end",
                         type=int,
-                        help="End file index default: 10",
+                        help="End file index (default: 10)",
                         default="10")
     parser.add_argument("--max-size",
                         type=int,
@@ -36,14 +36,14 @@ def parse_arguments():
                         type=str,
                         help="source files pattern prefix (default: archive_messages_)",
                         default="archive_messages_")
-    parser.add_argument("--out-prefix",
-                        type=str,
-                        help="output files pattern prefix (default: archive_messages_)",
-                        default="archive_messages_")
     parser.add_argument("--src-postfix",
                         type=str,
                         help="source files pattern postfix (default: .jsonl)",
                         default=".jsonl")
+    parser.add_argument("--out-prefix",
+                        type=str,
+                        help="output files pattern prefix (default: archive_messages_)",
+                        default="archive_messages_")
 
     return parser.parse_args()
 
